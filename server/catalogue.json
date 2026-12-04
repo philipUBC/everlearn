@@ -1,0 +1,590 @@
+{
+  "phone-text/zh-hant": {
+    "id": "phone-text",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "把手機文字調大一點",
+    "subject": "smartphone",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/phone-text.pdf",
+      "size": 29775,
+      "type": "application/pdf",
+      "sha256": "b0053f4da7d72fa762bc2dd95f47a008298f194a244e71ae458d99ca1182bd69"
+    },
+    "preview": {
+      "key": "zh-hant/phone-text.pdf",
+      "size": 29775,
+      "type": "application/pdf",
+      "sha256": "b0053f4da7d72fa762bc2dd95f47a008298f194a244e71ae458d99ca1182bd69"
+    }
+  },
+  "phone-text/zh-hans": {
+    "id": "phone-text",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "把手机文字调大一点",
+    "subject": "smartphone",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/phone-text.pdf",
+      "size": 27249,
+      "type": "application/pdf",
+      "sha256": "86b9657c72f5edce2f8c94fd095c039b8dc6752eeb7508587a0ed9e98dca4453"
+    },
+    "preview": {
+      "key": "zh-hans/phone-text.pdf",
+      "size": 27249,
+      "type": "application/pdf",
+      "sha256": "86b9657c72f5edce2f8c94fd095c039b8dc6752eeb7508587a0ed9e98dca4453"
+    }
+  },
+  "phone-text/en": {
+    "id": "phone-text",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "Make your phone easier to read",
+    "subject": "smartphone",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/phone-text.pdf",
+      "size": 10572,
+      "type": "application/pdf",
+      "sha256": "a2424bc3c699e373c6dd137fd456a61a65378ccfd78efd0eec5bbd9af929a9da"
+    },
+    "preview": {
+      "key": "en/phone-text.pdf",
+      "size": 10572,
+      "type": "application/pdf",
+      "sha256": "a2424bc3c699e373c6dd137fd456a61a65378ccfd78efd0eec5bbd9af929a9da"
+    }
+  },
+  "phone-text/fr": {
+    "id": "phone-text",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Agrandir le texte de votre téléphone",
+    "subject": "smartphone",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/phone-text.pdf",
+      "size": 10656,
+      "type": "application/pdf",
+      "sha256": "234abb1de7a35e859741f101d65f26c160bcd5007e9c17d90d3b14bfb62233b8"
+    },
+    "preview": {
+      "key": "fr/phone-text.pdf",
+      "size": 10656,
+      "type": "application/pdf",
+      "sha256": "234abb1de7a35e859741f101d65f26c160bcd5007e9c17d90d3b14bfb62233b8"
+    }
+  },
+  "computer-first-steps/zh-hant": {
+    "id": "computer-first-steps",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "從滑鼠與鍵盤開始",
+    "subject": "computer",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/computer-first-steps.pptx",
+      "size": 85322,
+      "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "75982001457a681c2c2b1e5d04c79c6924d33918a75261753130289a37dd0615"
+    },
+    "preview": {
+      "key": "zh-hant/computer-first-steps.pdf",
+      "size": 26057,
+      "type": "application/pdf",
+      "sha256": "e955151c48fe4e2572e4ac7c5651e5e25583cb517d40a853fc8cd0d648bbc62e"
+    }
+  },
+  "computer-first-steps/zh-hans": {
+    "id": "computer-first-steps",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "从鼠标与键盘开始",
+    "subject": "computer",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/computer-first-steps.pptx",
+      "size": 85319,
+      "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "e906d568ed7864f9d231e2825612944263ba10ae10768930a7c2e57d2868ce27"
+    },
+    "preview": {
+      "key": "zh-hans/computer-first-steps.pdf",
+      "size": 23999,
+      "type": "application/pdf",
+      "sha256": "8a69c7986bdfc1745fc59619182d5830752068f2bf60223e4d55f0c9b700c462"
+    }
+  },
+  "computer-first-steps/en": {
+    "id": "computer-first-steps",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "A first step with a mouse and keyboard",
+    "subject": "computer",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/computer-first-steps.pptx",
+      "size": 85045,
+      "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "c1ff2f7690fe12c4d35c33b7abab73b2ade9267deb023fa47671f5e25a85dd6b"
+    },
+    "preview": {
+      "key": "en/computer-first-steps.pdf",
+      "size": 9845,
+      "type": "application/pdf",
+      "sha256": "0ccfe0ab265042a945add188de6439a9dd1f489fa8e30de8e626aca86388cf11"
+    }
+  },
+  "computer-first-steps/fr": {
+    "id": "computer-first-steps",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Premiers pas avec la souris et le clavier",
+    "subject": "computer",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/computer-first-steps.pptx",
+      "size": 85215,
+      "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "202c031524966d2c761b4d94f6ff459c08325c00415463f26675a3de29561dc1"
+    },
+    "preview": {
+      "key": "fr/computer-first-steps.pdf",
+      "size": 10402,
+      "type": "application/pdf",
+      "sha256": "163c30b3f64806eb19783536c546d2d4918f99328086370050fe70603ba9d827"
+    }
+  },
+  "ai-first-question/zh-hant": {
+    "id": "ai-first-question",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "認識 AI：從一個問題開始",
+    "subject": "ai",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/ai-first-question.pdf",
+      "size": 30822,
+      "type": "application/pdf",
+      "sha256": "06e7d38f9b17a8d661d2240f9ade643c3f836ffb3d7fcb8b16107d09cfed5e7e"
+    },
+    "preview": {
+      "key": "zh-hant/ai-first-question.pdf",
+      "size": 30822,
+      "type": "application/pdf",
+      "sha256": "06e7d38f9b17a8d661d2240f9ade643c3f836ffb3d7fcb8b16107d09cfed5e7e"
+    }
+  },
+  "ai-first-question/zh-hans": {
+    "id": "ai-first-question",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "认识 AI：从一个问题开始",
+    "subject": "ai",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/ai-first-question.pdf",
+      "size": 27497,
+      "type": "application/pdf",
+      "sha256": "1a1eeb77827edee07161af4a2dd931c9cab8861b07459fab763d3e86a3e4f7a4"
+    },
+    "preview": {
+      "key": "zh-hans/ai-first-question.pdf",
+      "size": 27497,
+      "type": "application/pdf",
+      "sha256": "1a1eeb77827edee07161af4a2dd931c9cab8861b07459fab763d3e86a3e4f7a4"
+    }
+  },
+  "ai-first-question/en": {
+    "id": "ai-first-question",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "Meet AI, one question at a time",
+    "subject": "ai",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/ai-first-question.pdf",
+      "size": 10111,
+      "type": "application/pdf",
+      "sha256": "7f84bcb80b51738ecace02e00edbdef85368137291e7b6ad5abf79244fbd2146"
+    },
+    "preview": {
+      "key": "en/ai-first-question.pdf",
+      "size": 10111,
+      "type": "application/pdf",
+      "sha256": "7f84bcb80b51738ecace02e00edbdef85368137291e7b6ad5abf79244fbd2146"
+    }
+  },
+  "ai-first-question/fr": {
+    "id": "ai-first-question",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Découvrir l’IA, une question à la fois",
+    "subject": "ai",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/ai-first-question.pdf",
+      "size": 10531,
+      "type": "application/pdf",
+      "sha256": "d5e1fc8ed4f575eafc80d4e46aab9260a9834c646dc54ccaa5a06dfb3aee127b"
+    },
+    "preview": {
+      "key": "fr/ai-first-question.pdf",
+      "size": 10531,
+      "type": "application/pdf",
+      "sha256": "d5e1fc8ed4f575eafc80d4e46aab9260a9834c646dc54ccaa5a06dfb3aee127b"
+    }
+  },
+  "shopping-english/zh-hant": {
+    "id": "shopping-english",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "買東西時，用一句簡單英文",
+    "subject": "esl",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/shopping-english.docx",
+      "size": 10224,
+      "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "6ae37857d27dbc5e298b695886876a28b16adf23e1732495cdc3d200663fdc10"
+    },
+    "preview": {
+      "key": "zh-hant/shopping-english.pdf",
+      "size": 25863,
+      "type": "application/pdf",
+      "sha256": "0325449ba59c58bef38361db0e1ee9241b593e15d6f5c83dd04135934561f503"
+    }
+  },
+  "shopping-english/zh-hans": {
+    "id": "shopping-english",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "买东西时，用一句简单英文",
+    "subject": "esl",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/shopping-english.docx",
+      "size": 10211,
+      "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "9cc4948f44f9534919e1ef90b88afaf4c43412b5ca6b5b5e4182f8d3a3b5df79"
+    },
+    "preview": {
+      "key": "zh-hans/shopping-english.pdf",
+      "size": 24480,
+      "type": "application/pdf",
+      "sha256": "0ceda9d3eb4fe51109611a7a1b11c34e0c995f817ae685cc9f1da4887aa68318"
+    }
+  },
+  "shopping-english/en": {
+    "id": "shopping-english",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "A little English for your next shopping trip",
+    "subject": "esl",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/shopping-english.docx",
+      "size": 10001,
+      "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "286c9d4b5c2d4bb8e128fa5f0f77b05871ea6a62d8714321715cb73e029322bd"
+    },
+    "preview": {
+      "key": "en/shopping-english.pdf",
+      "size": 9937,
+      "type": "application/pdf",
+      "sha256": "0a75d3383cdd3a24936b721f8aca2ed2b3d21a2b37a138b8cac7476e6c22510b"
+    }
+  },
+  "shopping-english/fr": {
+    "id": "shopping-english",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Un peu d’anglais pour faire vos courses",
+    "subject": "esl",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/shopping-english.docx",
+      "size": 10025,
+      "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "26d119f99fed8f099a7a3e7e33d945a6ed86e1a3aae64c14b978fff8ba624342"
+    },
+    "preview": {
+      "key": "fr/shopping-english.pdf",
+      "size": 10484,
+      "type": "application/pdf",
+      "sha256": "65bdaeba5088fcbab8dd277b4ae2a689952635b2f264527a5f697571b8909afc"
+    }
+  },
+  "paper-heart/zh-hant": {
+    "id": "paper-heart",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "一張紙，剪出一份心意",
+    "subject": "papercut",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/paper-heart.png",
+      "size": 80797,
+      "type": "image/png",
+      "sha256": "499d641399a7d54971e1f182ceb0eba5e2c369b6c7fd72db1649cd296351efd4"
+    },
+    "preview": {
+      "key": "zh-hant/paper-heart.pdf",
+      "size": 27831,
+      "type": "application/pdf",
+      "sha256": "54969c937853f412356ab7d6bd152b30dbe795ed7b05dd890d4d08b2aa5bb4ed"
+    }
+  },
+  "paper-heart/zh-hans": {
+    "id": "paper-heart",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "一张纸，剪出一份心意",
+    "subject": "papercut",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/paper-heart.png",
+      "size": 79543,
+      "type": "image/png",
+      "sha256": "d8ca5ff433f0a1c69a38bd08c17713efebe9abf8e368d89624f51162563da03f"
+    },
+    "preview": {
+      "key": "zh-hans/paper-heart.pdf",
+      "size": 25506,
+      "type": "application/pdf",
+      "sha256": "d78d297fecc3d1a5418f39acb3179510891e59530095c262a89cd48e6ec18777"
+    }
+  },
+  "paper-heart/en": {
+    "id": "paper-heart",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "One sheet of paper, a little creativity",
+    "subject": "papercut",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/paper-heart.png",
+      "size": 72567,
+      "type": "image/png",
+      "sha256": "a22357446a4f1095eec21dada7e0009b24ec02267a477f87d1accbd8f627a3fb"
+    },
+    "preview": {
+      "key": "en/paper-heart.pdf",
+      "size": 9913,
+      "type": "application/pdf",
+      "sha256": "7272d631db6dc018c93c8051162d5a80d8efbf2f692a3e0ffa73f9cd579ac3d1"
+    }
+  },
+  "paper-heart/fr": {
+    "id": "paper-heart",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Une feuille et un peu de créativité",
+    "subject": "papercut",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/paper-heart.png",
+      "size": 73496,
+      "type": "image/png",
+      "sha256": "ecdd98484e6845cd9777551d1beb6125ca5fff3d5449cd95a153ce2ef16ad240"
+    },
+    "preview": {
+      "key": "fr/paper-heart.pdf",
+      "size": 10311,
+      "type": "application/pdf",
+      "sha256": "eb46f53a5a496c133d56b4e52f7b3810a536d520f9b8ac906e30b2ded334a674"
+    }
+  },
+  "health-sources/zh-hant": {
+    "id": "health-sources",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "上網找健康資訊，先看來源",
+    "subject": "health",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/health-sources.pdf",
+      "size": 32274,
+      "type": "application/pdf",
+      "sha256": "7f00fae1074274884694956afb538097a66b82d08dd90a03a3dfde571b1f25fe"
+    },
+    "preview": {
+      "key": "zh-hant/health-sources.pdf",
+      "size": 32274,
+      "type": "application/pdf",
+      "sha256": "7f00fae1074274884694956afb538097a66b82d08dd90a03a3dfde571b1f25fe"
+    }
+  },
+  "health-sources/zh-hans": {
+    "id": "health-sources",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "上网找健康信息，先看来源",
+    "subject": "health",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/health-sources.pdf",
+      "size": 28985,
+      "type": "application/pdf",
+      "sha256": "b1cf25197258f2358ff2e71dc7cdfbb5c4624879293d193cf6b1afd65c1ecef2"
+    },
+    "preview": {
+      "key": "zh-hans/health-sources.pdf",
+      "size": 28985,
+      "type": "application/pdf",
+      "sha256": "b1cf25197258f2358ff2e71dc7cdfbb5c4624879293d193cf6b1afd65c1ecef2"
+    }
+  },
+  "health-sources/en": {
+    "id": "health-sources",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "Health information: start with the source",
+    "subject": "health",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/health-sources.pdf",
+      "size": 10321,
+      "type": "application/pdf",
+      "sha256": "19dc412b4c6ab21eac3331e273350da23610e579b710383916ca66461060b2eb"
+    },
+    "preview": {
+      "key": "en/health-sources.pdf",
+      "size": 10321,
+      "type": "application/pdf",
+      "sha256": "19dc412b4c6ab21eac3331e273350da23610e579b710383916ca66461060b2eb"
+    }
+  },
+  "health-sources/fr": {
+    "id": "health-sources",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Informations de santé : vérifier la source",
+    "subject": "health",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/health-sources.pdf",
+      "size": 10460,
+      "type": "application/pdf",
+      "sha256": "057dad946fe17ff1101221d4f18cc170726c4e8646c67f9f6e4fa7d0e5bcda9f"
+    },
+    "preview": {
+      "key": "fr/health-sources.pdf",
+      "size": 10460,
+      "type": "application/pdf",
+      "sha256": "057dad946fe17ff1101221d4f18cc170726c4e8646c67f9f6e4fa7d0e5bcda9f"
+    }
+  },
+  "useful-contacts/zh-hant": {
+    "id": "useful-contacts",
+    "lang": "zh-hant",
+    "published": true,
+    "demo": true,
+    "title": "把重要聯絡方法放在身邊",
+    "subject": "daily",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hant/useful-contacts.pdf",
+      "size": 32687,
+      "type": "application/pdf",
+      "sha256": "8bd5dd74e90109e8af7461c1c1b14458427ac5a570839d591ec26ffcd387fdcd"
+    },
+    "preview": {
+      "key": "zh-hant/useful-contacts.pdf",
+      "size": 32687,
+      "type": "application/pdf",
+      "sha256": "8bd5dd74e90109e8af7461c1c1b14458427ac5a570839d591ec26ffcd387fdcd"
+    }
+  },
+  "useful-contacts/zh-hans": {
+    "id": "useful-contacts",
+    "lang": "zh-hans",
+    "published": true,
+    "demo": true,
+    "title": "把重要联系方式放在身边",
+    "subject": "daily",
+    "date": "2026-12-03",
+    "original": {
+      "key": "zh-hans/useful-contacts.pdf",
+      "size": 27478,
+      "type": "application/pdf",
+      "sha256": "394a04ffe46fa185f807ca864bfe2f201e988659f1a512b29de6d6437c2e426a"
+    },
+    "preview": {
+      "key": "zh-hans/useful-contacts.pdf",
+      "size": 27478,
+      "type": "application/pdf",
+      "sha256": "394a04ffe46fa185f807ca864bfe2f201e988659f1a512b29de6d6437c2e426a"
+    }
+  },
+  "useful-contacts/en": {
+    "id": "useful-contacts",
+    "lang": "en",
+    "published": true,
+    "demo": true,
+    "title": "Keep useful contacts close at hand",
+    "subject": "daily",
+    "date": "2026-12-03",
+    "original": {
+      "key": "en/useful-contacts.pdf",
+      "size": 9929,
+      "type": "application/pdf",
+      "sha256": "7d7b80b5d103090ed76f4320ff5b4aa0460f0aa329579b890e28a5b470dad5a5"
+    },
+    "preview": {
+      "key": "en/useful-contacts.pdf",
+      "size": 9929,
+      "type": "application/pdf",
+      "sha256": "7d7b80b5d103090ed76f4320ff5b4aa0460f0aa329579b890e28a5b470dad5a5"
+    }
+  },
+  "useful-contacts/fr": {
+    "id": "useful-contacts",
+    "lang": "fr",
+    "published": true,
+    "demo": true,
+    "title": "Garder les contacts utiles à portée de main",
+    "subject": "daily",
+    "date": "2026-12-03",
+    "original": {
+      "key": "fr/useful-contacts.pdf",
+      "size": 10244,
+      "type": "application/pdf",
+      "sha256": "2f312808e0497eb7c29d33bd56ca58a71f9c64ce34e2e3166024708a5df2e77a"
+    },
+    "preview": {
+      "key": "fr/useful-contacts.pdf",
+      "size": 10244,
+      "type": "application/pdf",
+      "sha256": "2f312808e0497eb7c29d33bd56ca58a71f9c64ce34e2e3166024708a5df2e77a"
+    }
+  }
+}

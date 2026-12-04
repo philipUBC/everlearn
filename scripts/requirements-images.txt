@@ -1,0 +1,6 @@
+# Tested locally with CPython 3.12.13, macOS Apple Silicon
+rembg[cpu]==2.0.88
+Pillow==13.0.0
+requests==2.34.2
+opencv-python-headless==5.1.0.95
+fonttools==4.69.1

@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/noto-sans-tc/400.css';
+import '@fontsource/noto-sans-tc/500.css';
+import '@fontsource/noto-serif-tc/500.css';
+import '@fontsource/noto-serif-tc/600.css';
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
+import '@fontsource/noto-serif-sc/500.css';
+import '@fontsource/noto-serif-sc/600.css';
+import Icon from '../components/Icon.astro';
+import {siteConfig, locales, localeNames, pathFor,asset,type Locale} from '../config';
+import {translations} from '../i18n';
+interface Props {lang:Locale; title:string; page?:string; route?:string;}
+const {lang,title,page='home',route=''}=Astro.props;
+const t=translations(lang);
+---
+<!doctype html>
+<html lang={lang==='zh-hant'?'zh-Hant':lang==='zh-hans'?'zh-Hans':lang} data-text-size="standard">
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={t.heroDescription}/><meta name="theme-color" content="#F7F2EA"/>
+    <meta property="og:title" content={`${title} | ${siteConfig.name} ${siteConfig.englishName}`}/>
+    <meta property="og:description" content={t.heroDescription}/><meta property="og:type" content="website"/>
+    <title>{title} | {siteConfig.name} {siteConfig.englishName}</title>
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml"/>
+    {locales.map(l=><link rel="alternate" hreflang={l} href={new URL(pathFor(l,route),Astro.site)}/>)}
+    <script is:inline>
+      try { const size=localStorage.getItem('everlearn-text-size');if(['standard','large','largest'].includes(size))document.documentElement.dataset.textSize=size; } catch {}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t.skip}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={pathFor(lang)} class="brand" aria-label={`${siteConfig.name} ${siteConfig.englishName} — ${t.home}`}>
+          <span class="brand-mark"><Icon name="BookOpen" size={29}/><span></span></span>
+          <span class="brand-name">{siteConfig.name}<span>{siteConfig.englishName}</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label={t.menu}>
+          {(['home','resources','about'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+        </nav>
+        <div class="header-controls">
+          <div class="size-control" role="group" aria-label={t.textSize}>
+            <button data-size="standard" aria-label={`${t.textSize}: ${t.standard}`} aria-pressed="true">A</button>
+            <button data-size="large" aria-label={`${t.textSize}: ${t.large}`} aria-pressed="false">A</button>
+            <button data-size="largest" aria-label={`${t.textSize}: ${t.largest}`} aria-pressed="false">A</button>
+          </div>
+          <div class="language-control"><Icon name="Globe2" size={18}/><label class="sr-only" for="language">{t.language}</label><select id="language" data-route={route}>{locales.map(l=><option value={pathFor(l,route)} selected={l===lang} lang={l}>{localeNames[l]}</option>)}</select><Icon name="ChevronDown" size={15}/></div>
+          <button class="mobile-menu icon-button" aria-label={t.menu} aria-expanded="false" aria-controls="mobile-navigation"><Icon name="Menu"/></button>
+        </div>
+      </div>
+      <nav id="mobile-navigation" class="mobile-navigation" aria-label={t.menu} hidden>
+        {(['home','resources','about','contact'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot/></main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div><a href={pathFor(lang)} class="brand"><span class="brand-mark"><Icon name="BookOpen" size={27}/></span><span class="brand-name">{siteConfig.name}<span>{siteConfig.englishName}</span></span></a><p class="footer-tag">{t.footerTag}</p><p class="small muted footer-note">{t.footerNote}</p></div>
+        <div class="footer-links"><a href={pathFor(lang,'resources')}>{t.resources}</a><a href={pathFor(lang,'about')}>{t.about}</a><a href={pathFor(lang,'contact')}>{t.contact}</a></div>
+        <div class="footer-contact"><span class="small muted">{t.contact}</span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><span class="small muted">{t.noTracking}</span></div>
+      </div>
+      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} {siteConfig.englishName}. {t.copyright}</span><div><a href={pathFor(lang,'credits')}>{t.credits}</a><a href={pathFor(lang,'design-system')}>{t.design}</a></div></div>
+    </footer>
+    <script>
+      document.querySelector<HTMLSelectElement>('#language')?.addEventListener('change',event=>{
+        const target=event.target as HTMLSelectElement;try{localStorage.setItem('everlearn-language',target.value);}catch{}
+        window.location.assign(target.value+window.location.search);
+      });
+      function syncSizes(){document.querySelectorAll<HTMLButtonElement>('[data-size]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.size===document.documentElement.dataset.textSize)));}
+      syncSizes();
+      document.querySelectorAll<HTMLButtonElement>('[data-size]').forEach(button=>button.addEventListener('click',()=>{
+        document.documentElement.dataset.textSize=button.dataset.size;try{localStorage.setItem('everlearn-text-size',button.dataset.size!);}catch{}syncSizes();
+      }));
+      const menu=document.querySelector<HTMLButtonElement>('.mobile-menu'); const navigation=document.querySelector<HTMLElement>('#mobile-navigation');
+      menu?.addEventListener('click',()=>{if(navigation){navigation.hidden=!navigation.hidden;menu.setAttribute('aria-expanded',String(!navigation.hidden));}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation&&!navigation.hidden){navigation.hidden=true;menu?.setAttribute('aria-expanded','false');menu?.focus();}});
+    </script>
+  </body>
+</html>

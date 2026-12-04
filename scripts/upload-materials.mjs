@@ -1,0 +1,7 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {spawnSync} from 'node:child_process';
+const root=path.resolve(import.meta.dirname,'..');const remote=process.argv.includes('--remote');
+if(remote&&!process.argv.includes('--owner-approved'))throw Error('Remote upload requires explicit owner approval. Use --local for the free emulator.');
+if(!remote&&!process.argv.includes('--local'))throw Error('Choose --local (no cloud), or --remote --owner-approved after account and billing approval.');
+const catalogue=JSON.parse(await fs.readFile(path.join(root,'server/catalogue.json'),'utf8'));const seen=new Set();
+for(const entry of Object.values(catalogue).filter(e=>e.published))for(const file of [entry.original,entry.preview]){if(seen.has(file.key))continue;seen.add(file.key);const source=path.join(root,entry.demo?'public/materials':'storage/staged',file.key);await fs.access(source);const result=spawnSync(path.join(root,'node_modules/.bin/wrangler'),['r2','object','put',`everlearn-materials-private/${file.key}`,'--file',source,'--config','worker/wrangler.toml',remote?'--remote':'--local',...(!remote?['--persist-to','.cache/wrangler']:[])],{cwd:root,stdio:'inherit',env:{...process.env,WRANGLER_SEND_METRICS:'false'}});if(result.status!==0)throw Error(`Upload stopped: ${file.key}`);}
+console.log(`${seen.size} approved files written to ${remote?'private Cloudflare R2':'local emulator only'}.`);

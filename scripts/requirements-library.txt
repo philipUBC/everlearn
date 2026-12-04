@@ -1,0 +1,3 @@
+# Used locally to index and render source teaching documents; never runs in the website.
+pymupdf==2.2
+Pillow==13.0.0

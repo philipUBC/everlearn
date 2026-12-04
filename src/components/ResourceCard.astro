@@ -1,0 +1,14 @@
+---
+import {pathFor,asset,localeNames,type Locale} from '../config';
+import {translations} from '../i18n';
+import {libraryCopy} from '../library-copy';
+import {localFileUrl} from '../data/local-library.mjs';
+interface Props {lesson:any;lang:Locale;}
+const {lesson,lang}=Astro.props;const t=translations(lang);const c=libraryCopy[lang];const content=lesson.content[lang];
+const file=lesson.files?.find((f:any)=>f.id===lesson.primaryFileId);
+const thumbnail=file?.thumbnailPath?localFileUrl(file.id,'thumbnail'):asset(`images/${lesson.image}.webp`);
+---
+<article class:list={['resource-card',{'source-resource':lesson.localOnly}]} data-file-count={lesson.fileCount||1} data-subject={lesson.subject} data-collection={lesson.demo?'demo':'library'} data-search={`${content.title} ${content.intro} ${t[lesson.subject as keyof typeof t]} ${(lesson.files||[]).map((f:any)=>f.filename).join(' ')}`.toLocaleLowerCase()}>
+ <a href={pathFor(lang,`resource/${lesson.id}`)} class="resource-image" tabindex="-1" aria-hidden="true"><img src={thumbnail} alt="" width="240" height="180" loading="lazy"/></a>
+ <div class="resource-body"><p class="resource-meta"><span>{t[lesson.subject as keyof typeof t]}</span><span>{lesson.formats?.join(' / ')||lesson.format}{lesson.fileCount?` · ${lesson.fileCount} ${c.files}`:''}</span></p><h3><a href={pathFor(lang,`resource/${lesson.id}`)}>{content.title}</a></h3><p>{content.intro}{lesson.date?` · ${lesson.date}`:''}</p><div class="resource-bottom"><span>{lesson.demo?c.demoTag:lesson.languages?.map((l:string)=>localeNames[l as Locale]).join(' · ')||c.sourceTag}</span><a href={pathFor(lang,`resource/${lesson.id}`)} class="text-link">{c.view}</a></div></div>
+</article>

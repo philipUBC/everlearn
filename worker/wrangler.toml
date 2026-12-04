@@ -1,0 +1,17 @@
+name = "everlearn-materials"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+# This configuration does not activate any service. Never run deploy before owner approval.
+[vars]
+ALLOWED_ORIGINS = "http://localhost:4321,http://127.0.0.1:4321"
+[[r2_buckets]]
+binding = "MATERIALS"
+bucket_name = "everlearn-materials-private"
+# Native approximate per-location rate limit, before every R2 access.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "81001"
+[ratelimits.simple]
+limit = 120
+period = 60

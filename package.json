@@ -1,0 +1,39 @@
+{
+  "name": "everlearn-community-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "LOCAL_LIBRARY_PREVIEW=1 ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:local": "LOCAL_LIBRARY_PREVIEW=1 ASTRO_TELEMETRY_DISABLED=1 astro check && LOCAL_LIBRARY_PREVIEW=1 ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "library:index": ".venv-images/bin/python scripts/index_library.py",
+    "preview": "node server/preview.mjs",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "materials": "node scripts/generate-materials.mjs",
+    "api:mock": "node server/mock.mjs",
+    "worker:local": "wrangler dev --config worker/wrangler.toml --local"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@fontsource/noto-sans-tc": "^5.2.7",
+    "@fontsource/noto-serif-sc": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.2.7",
+    "astro": "^5.16.0",
+    "lucide": "^0.468.0",
+    "pdfjs-dist": "^5.4.394",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.1",
+    "docx": "^9.5.1",
+    "pdfkit": "^0.17.2",
+    "pptxgenjs": "^4.0.1",
+    "wrangler": "^4.50.0"
+  }
+}

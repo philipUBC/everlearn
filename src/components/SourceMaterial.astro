@@ -1,0 +1,21 @@
+---
+import {translations} from '../i18n';
+import {libraryCopy} from '../library-copy';
+import {pathFor,localeNames,type Locale} from '../config';
+import {localFileUrl} from '../data/local-library.mjs';
+import {classroomLessons} from '../data/lessons.mjs';
+import PdfReader from './PdfReader.astro';
+interface Props {lang:Locale;lesson:any;fileId?:string;}
+const {lang,lesson,fileId}=Astro.props;const t=translations(lang);const c=libraryCopy[lang];
+const file=lesson.files.find((f:any)=>f.id===(fileId||lesson.primaryFileId))||lesson.files[0];
+const title=lesson.content[lang].title;const formatSize=(bytes:number)=>bytes>=1024*1024?`${(bytes/1024/1024).toFixed(1)} MB`:`${Math.ceil(bytes/1024)} KB`;
+const related=classroomLessons.filter(l=>l.subject===lesson.subject&&l.id!==lesson.id).slice(0,3);
+---
+<article class="container material-wrap source-material" data-source-file={file.id}>
+ <a class="breadcrumb text-link" href={`${pathFor(lang,'resources')}?subject=${lesson.subject}`}>{t.back}</a>
+ <header class="material-header"><p class="section-kicker">{t[lesson.subject as keyof typeof t]}</p><h1>{title}</h1><p class="source-info"><span>{lesson.fileCount} {c.files}</span><span>{lesson.formats.join(' / ')}</span><span>{lesson.languages.map((l:Locale)=>localeNames[l]).join(' · ')}</span>{lesson.date&&<span>{lesson.date}</span>}</p></header>
+ <div class="material-layout"><div class="lesson-main"><h2 class="source-reader-heading">{file.filename.replaceAll('_',' · ')}</h2>{file.isImage?<figure class="image-material"><a href={localFileUrl(file.id,'preview')} target="_blank" rel="noopener"><img src={localFileUrl(file.id,'preview')} alt={title} width="1100" height="900"/></a><figcaption>{c.cover} · {file.format}</figcaption></figure>:file.pdfPath?<PdfReader lang={lang} url={localFileUrl(file.id,'preview')} title={title} help={c.textNote}/>:<p class="notice">{c.previewUnavailable}</p>}
+ <details class="source-text"><summary>{c.text}</summary><p>{c.textNote}</p>{file.sections?.some((section:any)=>section.text)?file.sections.map((section:any)=>section.text&&<section class="source-text-page"><h3>{c.page} {section.page}</h3><p>{section.text}</p></section>):<p>{c.noText}</p>}</details>
+ </div><aside class="material-sidebar"><h2>{c.versions}</h2><p class="source-original-name">{c.originalLanguage}</p><dl><div><dt>{t.format}</dt><dd>{file.format}</dd></div><div><dt>{t.size}</dt><dd>{formatSize(file.size)}</dd></div><div><dt>{t.materialLanguage}</dt><dd>{file.languages.map((l:Locale)=>localeNames[l]).join(' / ')}</dd></div>{file.pages&&<div><dt>{c.pages}</dt><dd>{file.pages}</dd></div>}</dl><a class="button primary source-download" href={localFileUrl(file.id,'original')} download={file.filename}>{c.download}</a><ul class="source-file-list" tabindex="0" aria-label={c.chooseFile}>{lesson.files.map((version:any)=><li><a href={pathFor(lang,`resource/${lesson.id}/${version.id}`)} aria-current={version.id===file.id?'page':undefined}>{version.filename.replaceAll('_',' · ')}<small>{version.format} · {formatSize(version.size)}</small></a></li>)}</ul></aside></div>
+ {related.length>0&&<section class="source-related"><h2>{c.related}</h2>{related.map(item=><a href={pathFor(lang,`resource/${item.id}`)}>{item.content[lang].title}</a>)}</section>}
+</article>

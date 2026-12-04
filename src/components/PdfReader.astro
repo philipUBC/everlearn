@@ -1,0 +1,24 @@
+---
+import {translations} from '../i18n';
+import type {Locale} from '../config';
+import Icon from './Icon.astro';
+interface Props{lang:Locale;url:string;title:string;help?:string;}
+const {lang,url,title,help}=Astro.props;const t=translations(lang);
+---
+<section class="pdf-viewer" data-pdf-url={url} data-error={t.pdfError} aria-label={t.readerTitle}>
+ <div class="reader-toolbar"><button class="icon-button" id="pdf-prev" aria-label={t.previous} disabled><Icon name="ChevronLeft"/></button><span class="small" id="pdf-page" aria-live="polite">{t.page} 1</span><button class="icon-button" id="pdf-next" aria-label={t.next} disabled><Icon name="ChevronRight"/></button><label for="pdf-zoom">{t.zoom}</label><select id="pdf-zoom"><option value="fit">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select><a class="icon-button" href={url} download aria-label={t.download}><Icon name="Download"/></a></div>
+ <p id="pdf-status" role="status">{t.loading}</p><div class="pdf-scroll" tabindex="0" role="region" aria-label={t.pdfPreview}><canvas id="pdf-canvas" role="img" aria-label={`${title} — ${t.pdfPreview}`}></canvas></div><p class="reader-caption">{help||t.readerHelp}</p>
+</section>
+<script>
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+  const viewer=document.querySelector<HTMLElement>('.pdf-viewer');
+  if(viewer){
+    const {getDocument,GlobalWorkerOptions}=await import('pdfjs-dist');
+    GlobalWorkerOptions.workerSrc=workerUrl;
+    const status=document.querySelector<HTMLElement>('#pdf-status')!;const canvas=document.querySelector<HTMLCanvasElement>('#pdf-canvas')!;const previous=document.querySelector<HTMLButtonElement>('#pdf-prev')!;const next=document.querySelector<HTMLButtonElement>('#pdf-next')!;const zoom=document.querySelector<HTMLSelectElement>('#pdf-zoom')!;let pageNumber=1;let rendering=false;let queued=false;
+    try{const pdf=await getDocument({url:viewer.dataset.pdfUrl!}).promise;
+      async function render(){if(rendering){queued=true;return;}rendering=true;try{const page=await pdf.getPage(pageNumber);const base=page.getViewport({scale:1});const width=canvas.parentElement!.clientWidth-32;const scale=width/base.width*(zoom.value==='fit'?1:Number(zoom.value));const ratio=Math.min(window.devicePixelRatio||1,2);const viewport=page.getViewport({scale:scale*ratio});canvas.width=viewport.width;canvas.height=viewport.height;canvas.style.width=`${viewport.width/ratio}px`;canvas.style.height=`${viewport.height/ratio}px`;await page.render({canvas,canvasContext:canvas.getContext('2d')!,viewport}).promise;document.querySelector('#pdf-page')!.textContent=`${pageNumber} / ${pdf.numPages}`;previous.disabled=pageNumber<=1;next.disabled=pageNumber>=pdf.numPages;status.hidden=true;}finally{rendering=false;if(queued){queued=false;void render();}}}
+      previous.addEventListener('click',()=>{if(pageNumber>1){pageNumber--;void render();}});next.addEventListener('click',()=>{if(pageNumber<pdf.numPages){pageNumber++;void render();}});zoom.addEventListener('change',()=>void render());let timer:ReturnType<typeof setTimeout>;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>void render(),150);});await render();
+    }catch{status.textContent=viewer.dataset.error!;status.hidden=false;canvas.hidden=true;}
+  }
+</script>
