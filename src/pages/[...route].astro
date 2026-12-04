@@ -3,7 +3,7 @@ import {locales,type Locale} from '../config';import {lessons} from '../data/les
 interface Props {lang:Locale;page:string;id?:string;fileId?:string;}
 export function getStaticPaths(){return locales.flatMap(lang=>[
   ...['home','resources','about','contact','credits','design-system'].map(page=>({params:{route:`${lang}${page==='home'?'':`/${page}`}`},props:{lang,page}})),
-  ...lessons.filter(l=>l.localOnly).flatMap(lesson=>lesson.files.map((file:any)=>({params:{route:`${lang}/resource/${lesson.id}/${file.id}`},props:{lang,page:'resource',id:lesson.id,fileId:file.id}}))),
+  ...lessons.filter(l=>l.sourceMaterial).flatMap(lesson=>lesson.files.map((file:any)=>({params:{route:`${lang}/resource/${lesson.id}/${file.id}`},props:{lang,page:'resource',id:lesson.id,fileId:file.id}}))),
   ...lessons.flatMap(lesson=>['resource','read'].map(page=>({params:{route:`${lang}/${page}/${lesson.id}`},props:{lang,page,id:lesson.id}}))),
 ]);}
 const {lang,page,id,fileId}=Astro.props;

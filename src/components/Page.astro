@@ -6,5 +6,5 @@ const title=lesson?String(lesson.content[lang].title):page==='home'?t.subtitle:p
 const route=page==='home'?'':id?`${page}/${id}${fileId?`/${fileId}`:''}`:page;
 ---
 <Layout lang={lang} title={title} page={page} route={route}>
-{page==='home'?<Home lang={lang}/>:page==='resources'?<Library lang={lang}/>:page==='about'?<About lang={lang}/>:lesson?.localOnly?<SourceMaterial lang={lang} lesson={lesson} fileId={fileId}/>:lesson?<Material lang={lang} lesson={lesson} reader={page==='read'}/>:<OtherPage lang={lang} page={page}/>}
+{page==='home'?<Home lang={lang}/>:page==='resources'?<Library lang={lang}/>:page==='about'?<About lang={lang}/>:lesson?.sourceMaterial?<SourceMaterial lang={lang} lesson={lesson} fileId={fileId}/>:lesson?<Material lang={lang} lesson={lesson} reader={page==='read'}/>:<OtherPage lang={lang} page={page}/>}
 </Layout>
