@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.venv*/
+.env
+.env.*
+!.env.example
+.dev.vars
+storage/library/
+storage/staged/
+storage/publication/
+output/
+test-results/
+playwright-report/
+__pycache__/
+.DS_Store
