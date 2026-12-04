@@ -123,7 +123,7 @@ uv pip install --python .venv-images/bin/python -r scripts/requirements-images.t
 1. 擁有者確認文案、示範內容及公開範圍後，建立自己的 GitHub repository。免費 GitHub Pages 常見選擇為公開 repository；不要把任何私人教材或憑證加入 repo。
 2. 上載專案來源，保留 package-lock；排除 node_modules、`.venv*`、`.cache`、staging、環境憑證。
 3. Repository Settings → Pages → Source 選 GitHub Actions。
-4. 此專案 workflow 只有 `workflow_dispatch`，不會因推送而自行發布。擁有者在 Actions 手動執行。
+4. 已獲擁有者授權公開發布。推送至 `main` 時 workflow 自動建置及部署；也保留 Actions 手動執行。首次須在 Pages 選定 GitHub Actions。
 5. Workflow 自動設定 `SITE_URL=https://OWNER.github.io`、`BASE_PATH=/REPOSITORY/`。若用 `OWNER.github.io` 根網站 repo 或自訂網域，把 BASE_PATH 改為 `/`，並使用正確 SITE_URL。
 6. 正式教材使用 Worker 時，在 repository Variables 設 `PUBLIC_API_URL`。這是公開 API 位址，不是私人 token。GitHub 部署只用平台提供的短期 `GITHUB_TOKEN`。
 
