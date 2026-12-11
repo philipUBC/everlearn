@@ -4,6 +4,12 @@ Cheuk Kit（Philip）Chung 的社區教材庫。四語介面，教材保留原�
 
 這一版把網站改成以作者介紹和實際課堂資料為主的索引：沒有浮動標語、巨型手部主視覺、裝飾色塊或通用照片卡片。教材縮圖取自原文件封面及剪紙圖樣；網站示範教材另外分頁，不會充當真實課程。
 
+## EverLearn SOS
+
+溫哥華長者使用的三語求助工具，含獨立手機班練習頁。遇到即時危險請致電 911。本站沒有專人監察訊息，不能取代 911 或手機內置的緊急 SOS。
+
+[原始碼](public/sos/) · [運行及部署](docs/sos/README.md) · [長者指南與課堂練習](docs/sos/GUIDE.md) · [私隱](docs/sos/PRIVACY.md) · [安全審查](docs/sos/SECURITY.md) · [測試報告](docs/sos/TESTING.md)
+
 ## 本地使用
 
 ```sh
