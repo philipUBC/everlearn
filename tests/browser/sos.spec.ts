@@ -38,11 +38,35 @@ async function audit(page: Page) {
   expect(scan.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 }
 
-test('four existing home pages lead to the three SOS locales', async ({page}) => {
+test('four existing home pages lead to the three SOS locales', async ({page}, testInfo) => {
   for (const [lang, target] of [['zh-hant','zh-Hant'],['zh-hans','zh-Hans'],['en','en'],['fr','en']]) {
     await page.goto(base + lang + '/');
     await expect(page.locator('.opening-actions a').first()).toHaveAttribute('href', base + lang + '/resources/');
-    await page.locator('.sos-entry a').click();
+    const shortcut = page.locator('.site-header .nav-sos');
+    const href = sos + '#' + target;
+    await expect(page.locator('.sos-entry a')).toHaveAttribute('href', href);
+    await expect(shortcut).toHaveAttribute('href', href);
+    await expect(shortcut).toHaveAccessibleName(/^SOS · /);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1280, 951, 950, 541, 390, 320]) {
+      await page.setViewportSize({width, height: 850});
+      await expect(shortcut).toBeVisible();
+      const bounds = await shortcut.boundingBox();
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + width).toBe(true);
+      if (lang === 'zh-hant' && (width === 1280 || width === 390)) {
+        await page.screenshot({path:testInfo.outputPath(`home-${width}.png`), scale:'css'});
+      }
+    }
+    await page.click('.mobile-menu');
+    const menuLink = page.locator('#mobile-navigation a[href*="/sos/"]');
+    await expect(menuLink).toBeVisible();
+    await expect(menuLink).toHaveAttribute('href', href);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#mobile-navigation')).toBeHidden();
+    await page.setViewportSize({width:testInfo.project.use.isMobile ? 390 : 1280, height:850});
+    await shortcut.click();
     await expect(page.locator('#friends')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', target);
     await expect(page.locator('.emergency')).toHaveAttribute('href', 'tel:911');

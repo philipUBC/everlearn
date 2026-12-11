@@ -13,3 +13,9 @@ export function pathFor(lang: Locale, path = '') {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/${path}${path && !path.endsWith('/') ? '/' : ''}`;
 }
 export function asset(path: string) { return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`; }
+
+export function sosLink(lang: Locale) {
+  const locale = {'zh-hant':'zh-Hant', 'zh-hans':'zh-Hans', en:'en', fr:'en'}[lang];
+  const label = {'zh-hant':'緊急求助', 'zh-hans':'紧急求助', en:'Emergency help', fr:'Aide d’urgence (EN)'}[lang];
+  return {href: asset(`sos/#${locale}`), label};
+}
