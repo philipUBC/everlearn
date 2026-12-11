@@ -1,6 +1,6 @@
 // Bump the version whenever the static shell changes.
 const prefix = 'everlearn-sos-' + self.registration.scope + '-';
-const current = prefix + 'v5';
+const current = prefix + 'v6';
 const files = [
   './index.html', './practice.html', './sos.css', './ui.js', './words.js',
   './live.js', './practice.js', './manifest.webmanifest', './icons.svg',
@@ -9,10 +9,32 @@ const files = [
 const absolute = file => new URL(file, self.registration.scope).href;
 const allowed = new Set(files.map(absolute));
 
+function cacheFiles(cache, urls) {
+  return cache.addAll(urls.map(url => new Request(url, {
+    credentials: 'omit', cache: 'reload', redirect: 'error', referrerPolicy: 'no-referrer'
+  })));
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(current).then(cache => cache.addAll(
-    [...allowed].map(url => new Request(url, {credentials:'omit', cache:'reload', redirect:'error'}))
-  )));
+  event.waitUntil(caches.open(current).then(cache => cacheFiles(cache, [...allowed])));
+});
+
+// Registration can survive cache eviction. Only the worker knows its active version.
+async function checkOfflineFiles(online) {
+  const cache = await caches.open(current);
+  const cached = new Set((await cache.keys()).map(request => request.url));
+  const missing = [...allowed].filter(url => !cached.has(url));
+  if (!missing.length) return true;
+  if (!online) return false;
+  await cacheFiles(cache, missing);
+  return true;
+}
+
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (!port || event.data?.type !== 'check-offline') return;
+  event.waitUntil(checkOfflineFiles(event.data.online === true)
+    .then(ready => port.postMessage(ready), () => port.postMessage(false)));
 });
 
 self.addEventListener('activate', event => {

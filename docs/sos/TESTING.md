@@ -1,6 +1,8 @@
 # EverLearn SOS 測試報告
 
-2026 年 12 月 10 日，macOS 本機，GitHub Pages 子目錄 `/everlearn/`，Node 26.13.0、Playwright 1.65.2、Chrome 無頭瀏覽器。另在內置瀏覽器檢視繁體首頁，操作練習頁的模擬定位及分享。
+2026 年 12 月 11 日更新。macOS 本機使用 GitHub Pages 子目錄 `/everlearn/`、Node 26.13.0 和 Playwright 1.65.2。13 組測試在桌面 Chrome、桌面 WebKit 27.2、iPhone 13 模擬設定（WebKit）、Pixel 5 模擬設定（Chrome）各執行一次。
+
+另以這部 Mac 的 Safari 27.2 開啟繁體首頁，核對 911 連結、英文求救卡、Escape 關閉、分享及複製按鈕、指南離線提示。練習頁完成模擬撥號、虛構定位、模擬分享與清除。Safari 實測沒有啟用真實定位、分享、語音或警報。手機與 Windows 仍需實機驗收。
 
 **沒有打出電話、傳送短訊或發送真實求救訊息。** 正式版的 911 只檢查連結屬性。測試攔截電話與短訊連結，使用虛構座標、模擬剪貼簿及分享介面。音訊測試使用無聲替身。
 
@@ -11,7 +13,7 @@
 | Astro 檢查與正式建置 | 0 錯誤、0 警告、0 提示。產生 666 個 Astro 頁面，另複製兩個 SOS HTML |
 | 內部資源核對 | 668 個 HTML 頁面，19,555 個引用，0 錯誤 |
 | 現有 npm test | 10 通過、0 失敗、3 跳過。公開 checkout 沒有私人教材庫。依賴私人 catalogue 的舊版全站瀏覽器套件未執行 |
-| SOS Playwright | 10 組通過，0 失敗。測試範圍如下 |
+| SOS Playwright | 4 種設定各 13 項，合計 52 項通過，0 失敗，0 跳過 |
 | QR Code | OpenCV 從兩個 PNG 解碼，分別符合正式及課堂預定網址。正式網域端到端掃碼待部署 |
 | 無障礙 | axe 掃描目標頁與對話框，在所選 WCAG 2 A/AA、2.1 A/AA、2.2 AA 規則下無違規。完整 WCAG 2.2 AA 驗收仍需人工操作與讀屏測試 |
 
@@ -25,8 +27,13 @@
 8. 320 像素及放大字級下，七個對話框的三語版本均無水平溢出。
 9. 使用者取消分享，並從模擬語音清單選本機英文，關閉求救卡停止語音。
 10. 停用 JavaScript 時的正式版求救連結及練習頁隔離。
+11. 模擬定位權限提示一直未回覆，超過 20 秒後重新定位。舊請求結果被忽略，離開再返回頁面沒有恢復舊位置或對話框。
+12. 確認正式及練習頁的 CSP 阻止網絡連線。使用本機攔截的官方連結測試頁驗證無來源網址及 opener 存取。
+13. 在隔離的瀏覽器環境移除已快取的 `live.js`，斷網後檢查指南能辨認缺檔。重新連線打開指南，確認檔案補回，再次斷網重載並開啟英文卡。
 
 第一輪發現字級控制的可存取名稱欠缺 A+，離線比對亦漏掉帶片段的圖示和練習網址。已修正並重跑全部個案。
+
+第二輪重現快取遭清除後指南仍顯示離線已就緒的問題。現由控制頁面的 Service Worker 檢查當前版本的靜態清單，連線時補回缺檔。四種設定均通過修復驗證。
 
 ## 重現
 
@@ -34,6 +41,13 @@
 
 ```sh
 BASE_PATH=/everlearn/ npm run test:browser -- sos.spec.ts --reporter=list
+```
+
+執行完整的四種設定需要額外安裝 Playwright 的 WebKit。測試沿用相同的預覽伺服器及瀏覽器隔離設定。
+
+```sh
+npx playwright install webkit
+BASE_PATH=/everlearn/ npx playwright test --config=playwright.sos.config.ts --reporter=list --workers=2
 ```
 
 瀏覽器測試使用本機預覽及隔離的測試資料夾。每次驗收記錄版本、機型、系統、瀏覽器、日期與結果。只記錄虛構資料，測試後清理用於驗收的獨立測試設定檔。
@@ -48,7 +62,7 @@ BASE_PATH=/everlearn/ npm run test:browser -- sos.spec.ts --reporter=list
 | Android Chrome | TalkBack、裝置定位權限、系統分享取消、主畫面、斷網冷啟動及返回鍵 |
 | Samsung Internet | 大字模式、權限被拒、無 Web Share 時複製、原生選單與返回焦點 |
 | Windows Edge | 放大 200% 和 400%、純鍵盤、Narrator、高對比、沒有電話程式時能閱讀號碼 |
-| macOS Safari | VoiceOver、鍵盤焦點、定位關閉、分享取消、剪貼簿拒絕及本機英文聲音 |
+| macOS Safari | 基本操作已實測。尚待 VoiceOver、完整鍵盤巡覽、定位關閉、原生分享取消、剪貼簿拒絕及本機英文聲音 |
 
 ### 各平台共同步驟
 

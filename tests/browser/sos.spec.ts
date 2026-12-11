@@ -51,6 +51,7 @@ test('four existing home pages lead to the three SOS locales', async ({page}) =>
 });
 
 test('three languages, keyboard focus, axe and narrow viewports', async ({page}, testInfo) => {
+  const mobile = testInfo.project.use.isMobile;
   await page.goto(sos);
   for (const lang of ['zh-Hant', 'zh-Hans', 'en']) {
     await page.selectOption('#language', lang);
@@ -58,7 +59,7 @@ test('three languages, keyboard focus, axe and narrow viewports', async ({page},
     await audit(page);
     if (lang === 'zh-Hant') {
       await page.locator('h1').click();
-      await page.screenshot({path:testInfo.outputPath('desktop.png'),fullPage:true});
+      await page.screenshot({path:testInfo.outputPath(mobile ? 'phone.png' : 'desktop.png'),fullPage:true});
     }
     await page.click('#size');
     for (const width of [320, 390, 768, 1280]) {
@@ -67,7 +68,7 @@ test('three languages, keyboard focus, axe and narrow viewports', async ({page},
     }
     await page.click('#size');
     await page.setViewportSize({width:390,height:844});
-    if (lang === 'zh-Hant') {
+    if (lang === 'zh-Hant' && !mobile) {
       await page.setViewportSize({width:390,height:1300});
       await page.screenshot({path:testInfo.outputPath('phone.png')});
       await page.setViewportSize({width:390,height:844});
@@ -151,6 +152,67 @@ test('refused, unavailable, timeout, manual copy and unsupported share', async (
   await expect(page.locator('.emergency')).toHaveAttribute('href','tel:911');
 });
 
+test('permission prompt deadline ignores a late fix and allows a fresh attempt', async ({page}) => {
+  await page.clock.install();
+  await page.goto(sos + '#en');
+  await page.click('#location');
+  await page.click('#locate');
+  await page.clock.fastForward(21000);
+  await expect(page.locator('#fix')).toContainText('timed out');
+  await page.evaluate(() => {
+    (window as any).lateFix = (window as any).success;
+  });
+  await page.click('#locate');
+  await page.evaluate(() => {
+    const sample = {timestamp:Date.UTC(2026,0,1), coords:{latitude:10,longitude:20,accuracy:10}};
+    (window as any).lateFix(sample);
+  });
+  await expect(page.locator('#preview')).not.toContainText('https:');
+  await page.evaluate(() => (window as any).success({
+    timestamp:Date.UTC(2026,0,1), coords:{latitude:30,longitude:40,accuracy:10}
+  }));
+  await expect(page.locator('#preview')).toContainText('30.000000/40.000000');
+  await page.goto(sos + 'practice.html');
+  await page.goBack();
+  await expect(page.locator('#location')).toBeVisible();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('30.000000');
+});
+
+test('CSP blocks connections and official links omit referrer and opener', async ({page,context}) => {
+  const attempts: string[] = [];
+  // Intercept the entire test destination so no request reaches the official site.
+  await context.route('https://vpd.ca/**', async route => {
+    attempts.push(route.request().url());
+    await route.fulfill({contentType:'text/html',body:'<title>Local test</title>'});
+  });
+  for (const path of ['practice.html', '']) {
+    await page.goto(sos + path);
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content','no-referrer');
+    const policy = await page.evaluate(async () => {
+      const violation = new Promise<string>(resolve => {
+        document.addEventListener('securitypolicyviolation', event => resolve(event.effectiveDirective), {once:true});
+      });
+      try {
+        await fetch('https://vpd.ca/blocked-test');
+        return 'permitted';
+      } catch {
+        return violation;
+      }
+    });
+    expect(policy).toBe('connect-src');
+  }
+  expect(attempts).toEqual([]);
+  await page.click('#resources');
+  const opened = context.waitForEvent('page');
+  await page.locator('.services a[href="https://vpd.ca/report-a-crime/"]').first().click();
+  const official = await opened;
+  await expect(official).toHaveTitle('Local test');
+  expect(await official.evaluate(() => [document.referrer, window.opener === null])).toEqual(['',true]);
+  expect(attempts).toEqual(['https://vpd.ca/report-a-crime/']);
+  await official.close();
+});
+
 test('practice never invokes real actions, including after reload', async ({page}) => {
   await page.goto(sos+'practice.html');
   for (const lang of ['zh-Hant','zh-Hans','en']) {
@@ -206,6 +268,31 @@ test('static cache only, correct scope, offline help, numbers and practice', asy
   await expect(page.locator('#call')).toBeVisible();
   expect(failures).toEqual([]);
   expect(await calls(page)).toEqual([]);
+});
+
+test('offline guide detects eviction and restores only missing static files online', async ({page,context}) => {
+  await page.goto(sos + '#en');
+  const missing = await page.evaluate(async () => {
+    const {scope} = await navigator.serviceWorker.ready;
+    const name = (await caches.keys()).find(key => key.startsWith('everlearn-sos-' + scope + '-'));
+    const cache = await caches.open(name!);
+    const file = new URL('live.js', scope).href;
+    if (!await cache.delete(file)) throw new Error('Expected live.js in the fresh offline cache');
+    return file;
+  });
+  await context.setOffline(true);
+  await page.click('#guide');
+  await expect(page.locator('#ready')).toHaveText('Offline access is not ready. Reconnect and reopen this guide.');
+  await page.click('#close');
+  await context.setOffline(false);
+  await page.click('#guide');
+  await expect(page.locator('#ready')).toHaveText('Numbers and the English card are ready offline.');
+  expect(await page.evaluate(async url => Boolean(await caches.match(url)), missing)).toBe(true);
+  await page.click('#close');
+  await context.setOffline(true);
+  await page.reload();
+  await page.click('#card');
+  await expect(page.locator('.english')).toContainText('Please call 911.');
 });
 
 test('alarm requires opt-in and can be stopped, text survives missing speech', async ({page}) => {

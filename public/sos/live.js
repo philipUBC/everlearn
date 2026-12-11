@@ -240,6 +240,33 @@ function resources(ui) {
   panel(t.resources, `<p>${t.intro}</p><ul class="services">${rows.join('')}</ul>`, ui);
 }
 
+function showOfflineStatus(dialog, t) {
+  const status = byId('ready');
+  const workers = navigator.serviceWorker;
+  if (!workers || !window.MessageChannel) {
+    status.textContent = t.notReady;
+    return;
+  }
+  const channel = new MessageChannel();
+  const timeout = setTimeout(() => finish(false), 8000);
+  function finish(ready) {
+    clearTimeout(timeout);
+    channel.port1.close();
+    workers.removeEventListener('controllerchange', check);
+    status.textContent = ready ? t.ready : t.notReady;
+  }
+  function check() {
+    const worker = workers.controller;
+    if (worker?.scriptURL !== new URL('./sw.js', location.href).href) return;
+    workers.removeEventListener('controllerchange', check);
+    worker.postMessage({type: 'check-offline', online: navigator.onLine}, [channel.port2]);
+  }
+  channel.port1.onmessage = event => finish(event.data === true);
+  dialog.addEventListener('close', () => finish(false), {once: true});
+  workers.addEventListener('controllerchange', check);
+  check();
+}
+
 mount(false, ui => {
   const {t} = ui;
   byId('friends').onclick = () => contact(ui, false);
@@ -251,16 +278,11 @@ mount(false, ui => {
     <p>${t.qrInfo}</p><img class="qr" alt="EverLearn SOS" src="./qr.png">
     <p>https://philipubc.github.io/everlearn/sos/</p>`, ui);
   byId('guide').onclick = () => {
-    panel(t.privacy, `
+    const dialog = panel(t.privacy, `
       <p>${t.guideCall}</p><p>${t.guideShare}</p>
       <p>${t.local} ${t.guideLimit}</p><p>${t.note}</p>
       <h3>${t.install}</h3><p>${t.guideInstall}</p>
-      <p role="status" id="ready">${t.notReady}</p>`, ui);
-    const ready = byId('ready');
-    navigator.serviceWorker?.getRegistration('./').then(registration => {
-      if (registration?.active && registration.scope === new URL('./', location.href).href) {
-        ready.textContent = t.ready;
-      }
-    }).catch(() => {});
+      <p role="status" id="ready">${t.checking}</p>`, ui);
+    showOfflineStatus(dialog, t);
   };
 });
