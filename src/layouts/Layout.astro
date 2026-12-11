@@ -12,11 +12,12 @@ import '@fontsource/noto-sans-sc/500.css';
 import '@fontsource/noto-serif-sc/500.css';
 import '@fontsource/noto-serif-sc/600.css';
 import Icon from '../components/Icon.astro';
-import {siteConfig, locales, localeNames, pathFor,asset,type Locale} from '../config';
+import {siteConfig, locales, localeNames, pathFor,asset,sosLink,type Locale} from '../config';
 import {translations} from '../i18n';
 interface Props {lang:Locale; title:string; page?:string; route?:string;}
 const {lang,title,page='home',route=''}=Astro.props;
 const t=translations(lang);
+const sos = Astro.props.page === 'home' ? sosLink(lang) : null;
 ---
 <!doctype html>
 <html lang={lang==='zh-hant'?'zh-Hant':lang==='zh-hans'?'zh-Hans':lang} data-text-size="standard">
@@ -40,8 +41,9 @@ const t=translations(lang);
           <span class="brand-mark"><Icon name="BookOpen" size={29}/><span></span></span>
           <span class="brand-name">{siteConfig.name}<span>{siteConfig.englishName}</span></span>
         </a>
-        <nav class="desktop-nav" aria-label={t.menu}>
+        <nav class:list={['desktop-nav', {'home-nav': sos}]} aria-label={t.menu}>
           {(['home','resources','about'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+          {sos && <a class="nav-sos" href={sos.href} aria-label={`SOS · ${sos.label}`}>SOS</a>}
         </nav>
         <div class="header-controls">
           <div class="size-control" role="group" aria-label={t.textSize}>
@@ -55,6 +57,7 @@ const t=translations(lang);
       </div>
       <nav id="mobile-navigation" class="mobile-navigation" aria-label={t.menu} hidden>
         {(['home','resources','about','contact'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+        {sos && <a href={sos.href}>SOS · {sos.label}</a>}
       </nav>
     </header>
     <main id="main" tabindex="-1"><slot/></main>
@@ -82,3 +85,27 @@ const t=translations(lang);
     </script>
   </body>
 </html>
+
+<style>
+  .home-nav > .nav-sos {
+    justify-content: center;
+    min-width: 76px;
+    min-height: 46px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: #be242e;
+    color: white;
+    font: 600 1.125rem/1.4 Inter, sans-serif;
+    letter-spacing: .04em;
+  }
+  .home-nav > .nav-sos:hover { background: #981b25; }
+  @media (max-width: 950px) {
+    .home-nav { display: flex; }
+    .home-nav > a:not(.nav-sos) { display: none; }
+    .home-nav + .header-controls { margin-left: 0; }
+  }
+  @media (max-width: 540px) {
+    .home-nav + .header-controls { width: 100%; justify-content: space-between; }
+  }
+</style>
