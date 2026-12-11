@@ -25,9 +25,9 @@ export function choices(column) {
   return scenarios.map((row, index) => `<option value="${index}">${row[column]}</option>`).join('');
 }
 
-export function messagePanel(ui, withLocation, controls) {
+export function messagePanel(ui, controls) {
   const {t, practice, column} = ui;
-  const dialog = panel(withLocation ? t.location : t.friends, `
+  const dialog = panel(t.friends, `
     <label for="situation">${t.situation}</label>
     <select id="situation" autocomplete="off"><option value="">${t.general}</option>${choices(column)}</select>
     <p>${practice ? t.simulation : t.snapshot}</p>
@@ -121,10 +121,7 @@ export function mount(practice, bind) {
           <span class="dial">${practice ? t.mockCall : t.dial}</span>
           <span class="call-detail"><strong>${t.services}</strong><span>${practice ? t.simulation : t.phone}</span></span>
         ${practice ? '</button>' : '</a>'}
-        <div class="primary-grid">
-          ${tile('friends', 'Users', t.friends, t.friendsHint, 'blue')}
-          ${tile('location', 'MapPin', t.location, t.locationHint, 'green')}
-        </div>
+        ${tile('friends', 'Users', t.friends, t.friendsHint, 'blue')}
         ${practice ? '' : `
           <h2 class="section-title">${t.more}</h2>
           <div class="secondary-grid">

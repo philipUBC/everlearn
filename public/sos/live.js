@@ -1,10 +1,10 @@
 import {mount, byId, icon, panel, messagePanel, choices} from './ui.js';
 import {scenarios} from './words.js';
 
-function contact(ui, withLocation) {
+function contact(ui) {
   const {t, lang} = ui;
   const canShare = typeof navigator.share === 'function';
-  const view = messagePanel(ui, withLocation, `
+  const view = messagePanel(ui, `
     <div class="actions">
       ${canShare ? `<button class="blue" id="share">${icon('Share2')}${t.choose}</button>` : ''}
       <button id="copy">${icon('Copy')}${t.copy}</button>
@@ -269,8 +269,7 @@ function showOfflineStatus(dialog, t) {
 
 mount(false, ui => {
   const {t} = ui;
-  byId('friends').onclick = () => contact(ui, false);
-  byId('location').onclick = () => contact(ui, true);
+  byId('friends').onclick = () => contact(ui);
   byId('card').onclick = () => englishCard(ui);
   byId('alarm').onclick = () => alarm(ui);
   byId('resources').onclick = () => resources(ui);

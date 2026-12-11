@@ -1,6 +1,6 @@
 // Bump the version whenever the static shell changes.
 const prefix = 'everlearn-sos-' + self.registration.scope + '-';
-const current = prefix + 'v6';
+const current = prefix + 'v7';
 const files = [
   './index.html', './practice.html', './sos.css', './ui.js', './words.js',
   './live.js', './practice.js', './manifest.webmanifest', './icons.svg',

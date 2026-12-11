@@ -111,11 +111,28 @@ test('three languages, keyboard focus, axe and narrow viewports', async ({page},
   }
 });
 
+test('one contact button can share or copy a message without location', async ({page}) => {
+  await page.goto(sos);
+  for (const lang of ['zh-Hant','zh-Hans','en']) {
+    await page.selectOption('#language', lang);
+    await expect(page.locator('#location')).toHaveCount(0);
+    await expect(page.locator('#friends .hint')).toContainText(lang === 'en' ? 'location' : '位置');
+  }
+  await page.click('#friends');
+  await page.selectOption('#situation','5');
+  const message = await page.locator('#preview').innerText();
+  expect(message).toContain('I am lost.');
+  expect(message).not.toContain('https:');
+  await page.click('#share');
+  await page.click('#copy');
+  expect(await calls(page)).toEqual(['share:'+message, 'copy:'+message]);
+});
+
 test('one-shot location, seven messages, deliberate handoff, clear and late callbacks', async ({page,context}) => {
   const requests: string[] = [];
   context.on('request', request => requests.push(request.method() + ' ' + request.url()));
   await page.goto(sos);
-  await page.click('#location');
+  await page.click('#friends');
   await audit(page);
   expect(await calls(page)).toEqual([]);
   for (let i=0; i<7; i++) {
@@ -179,7 +196,7 @@ test('refused, unavailable, timeout, manual copy and unsupported share', async (
 test('permission prompt deadline ignores a late fix and allows a fresh attempt', async ({page}) => {
   await page.clock.install();
   await page.goto(sos + '#en');
-  await page.click('#location');
+  await page.click('#friends');
   await page.click('#locate');
   await page.clock.fastForward(21000);
   await expect(page.locator('#fix')).toContainText('timed out');
@@ -198,7 +215,7 @@ test('permission prompt deadline ignores a late fix and allows a fresh attempt',
   await expect(page.locator('#preview')).toContainText('30.000000/40.000000');
   await page.goto(sos + 'practice.html');
   await page.goBack();
-  await expect(page.locator('#location')).toBeVisible();
+  await expect(page.locator('#friends')).toBeVisible();
   await expect(page.locator('dialog')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('30.000000');
 });
@@ -246,15 +263,17 @@ test('practice never invokes real actions, including after reload', async ({page
     await page.click('#call');
     await expect(page.locator('a')).toHaveCount(0);
     await page.click('#close');
-    for (const id of ['#location','#friends']) {
-      await page.click(id);
+    await expect(page.locator('#location')).toHaveCount(0);
+    for (const withLocation of [false, true]) {
+      await page.click('#friends');
       await page.selectOption('#situation','3');
-      await page.click('#locate');
+      if (withLocation) await page.click('#locate');
+      await expect(page.locator('#clear')).toBeVisible({visible:withLocation});
       await expect(page.locator('#preview')).toContainText('PRACTICE ONLY');
       await expect(page.locator('#preview')).not.toContainText('https:');
       await page.click('#simulate');
       await expect(page.locator('#feedback')).not.toBeEmpty();
-      await page.click('#clear');
+      if (withLocation) await page.click('#clear');
       await page.click('#close');
     }
     expect(await calls(page)).toEqual([]);
@@ -351,7 +370,7 @@ test('small-screen dialogs reflow in all languages, including enlarged text', as
   await page.click('#size');
   for (const lang of ['zh-Hant','zh-Hans','en']) {
     await page.selectOption('#language', lang);
-    for (const id of ['friends','location','card','alarm','resources','guide','qr']) {
+    for (const id of ['friends','card','alarm','resources','guide','qr']) {
       await page.click('#' + id);
       const modal = page.locator('dialog[open]');
       await expect(modal).toBeVisible();
