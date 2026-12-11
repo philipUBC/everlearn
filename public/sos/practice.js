@@ -7,8 +7,8 @@ mount(true, ui => {
     panel(t.exit, `<p>${t.caution}</p><a class="action" href="./#${lang}">${t.confirm}</a>`, ui);
   };
   byId('call').onclick = () => panel(t.mockCall, `<p>${t.rehearsal}</p>`, ui);
-  function practise(withLocation) {
-    const view = messagePanel(ui, withLocation, `
+  byId('friends').onclick = () => {
+    const view = messagePanel(ui, `
       <button class="blue" id="simulate">${icon('Share2')}${t.mockShare}</button>`);
     view.locate.onclick = () => {
       view.setSnapshot(t.mockPoint);
@@ -22,7 +22,5 @@ mount(true, ui => {
       view.locate.focus();
     };
     byId('simulate').onclick = () => { view.feedback.textContent = t.mockDone; };
-  }
-  byId('friends').onclick = () => practise(false);
-  byId('location').onclick = () => practise(true);
+  };
 });
