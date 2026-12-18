@@ -42,7 +42,7 @@ const sos = Astro.props.page === 'home' ? sosLink(lang) : null;
           <span class="brand-name">{siteConfig.name}<span>{siteConfig.englishName}</span></span>
         </a>
         <nav class:list={['desktop-nav', {'home-nav': sos}]} aria-label={t.menu}>
-          {(['home','resources','about'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+          {(['home','resources','websites','about'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
           {sos && <a class="nav-sos" href={sos.href} aria-label={`SOS · ${sos.label}`}>SOS</a>}
         </nav>
         <div class="header-controls">
@@ -56,7 +56,7 @@ const sos = Astro.props.page === 'home' ? sosLink(lang) : null;
         </div>
       </div>
       <nav id="mobile-navigation" class="mobile-navigation" aria-label={t.menu} hidden>
-        {(['home','resources','about','contact'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
+        {(['home','resources','websites','about','contact'] as const).map(p=><a href={pathFor(lang,p==='home'?'':p)} aria-current={page===p?'page':undefined}>{t[p]}</a>)}
         {sos && <a href={sos.href}>SOS · {sos.label}</a>}
       </nav>
     </header>
@@ -64,7 +64,7 @@ const sos = Astro.props.page === 'home' ? sosLink(lang) : null;
     <footer class="site-footer">
       <div class="container footer-top">
         <div><a href={pathFor(lang)} class="brand"><span class="brand-mark"><Icon name="BookOpen" size={27}/></span><span class="brand-name">{siteConfig.name}<span>{siteConfig.englishName}</span></span></a><p class="footer-tag">{t.footerTag}</p><p class="small muted footer-note">{t.footerNote}</p></div>
-        <div class="footer-links"><a href={pathFor(lang,'resources')}>{t.resources}</a><a href={pathFor(lang,'about')}>{t.about}</a><a href={pathFor(lang,'contact')}>{t.contact}</a></div>
+        <div class="footer-links"><a href={pathFor(lang,'resources')}>{t.resources}</a><a href={pathFor(lang,'websites')}>{t.websites}</a><a href={pathFor(lang,'about')}>{t.about}</a><a href={pathFor(lang,'contact')}>{t.contact}</a></div>
         <div class="footer-contact"><span class="small muted">{t.contact}</span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><span class="small muted">{t.noTracking}</span></div>
       </div>
       <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} {siteConfig.englishName}. {t.copyright}</span><div><a href={pathFor(lang,'credits')}>{t.credits}</a><a href={pathFor(lang,'design-system')}>{t.design}</a></div></div>
@@ -100,7 +100,8 @@ const sos = Astro.props.page === 'home' ? sosLink(lang) : null;
     letter-spacing: .04em;
   }
   .home-nav > .nav-sos:hover { background: #981b25; }
-  @media (max-width: 950px) {
+  .desktop-nav { gap: clamp(12px, 1.8vw, 26px); }
+  @media (max-width: 1120px) {
     .home-nav { display: flex; }
     .home-nav > a:not(.nav-sos) { display: none; }
     .home-nav + .header-controls { margin-left: 0; }

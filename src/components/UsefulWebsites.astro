@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import type {Locale} from '../config';
+import {websiteGroups, type WebsiteGroup} from '../data/website-links';
+import {websiteCopy} from '../website-copy';
+
+interface Props {lang: Locale;}
+const {lang} = Astro.props;
+const copy = websiteCopy[lang];
+const groups = Object.entries(websiteGroups) as [WebsiteGroup, (typeof websiteGroups)[WebsiteGroup]][];
+---
+
+<div class="container useful-websites">
+  <header class="website-heading">
+    <div>
+      <h1>{copy.title}</h1>
+      <p>{copy.intro}</p>
+    </div>
+    <a class="button secondary shortcut-link" href="#home-screen"><Icon name="Smartphone" size={22}/>{copy.shortcut}</a>
+  </header>
+
+  <nav class="website-topics" id="website-topics" aria-label={copy.categoryNav}>
+    <h2>{copy.categoryNav}</h2>
+    <ul>
+      {groups.map(([group]) => <li><a href={`#websites-${group}`}>{copy.categories[group]}</a></li>)}
+    </ul>
+  </nav>
+  <p class="new-tab-note" id="new-tab-note">{copy.newTab}</p>
+
+  {groups.map(([group, links]) => (
+    <section class="website-group" id={`websites-${group}`} aria-labelledby={`heading-${group}`}>
+      <h2 id={`heading-${group}`}>{copy.categories[group]}</h2>
+      <div class="website-grid">
+        {links.map(([id, brand, href]) => {
+          const lesson = copy.lessons[id];
+          const name = lesson.name ?? brand;
+          return (
+            <article class="website-card" aria-labelledby={`website-${id}`}>
+              <h3 id={`website-${id}`}>{name}</h3>
+              <p>{lesson.description}</p>
+              <a class="button primary" href={href} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
+                {copy.open}<span class="sr-only"> — {name}</span><Icon name="ExternalLink" size={19}/>
+              </a>
+              <details>
+                <summary>{copy.howTo}<span class="sr-only"> — {name}</span></summary>
+                <ol>{lesson.steps.map(step => <li>{step}</li>)}</ol>
+              </details>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="shortcut-guide" id="home-screen" aria-labelledby="shortcut-title">
+    <h2 id="shortcut-title">{copy.shortcut}</h2>
+    <p>{copy.shortcutIntro}</p>
+    <div class="shortcut-devices">
+      {copy.devices.map(device => (
+        <div class="shortcut-device">
+          <h3>{device.title}</h3>
+          <ol>{device.steps.map(step => <li>{step}</li>)}</ol>
+          <a class="text-link" href={device.source}>{device.sourceLabel}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+  <a class="text-link back-to-topics" href="#website-topics"><Icon name="ArrowUp" size={19}/>{copy.backToTop}</a>
+</div>
+
+<style>
+  .useful-websites {padding-block: clamp(28px, 5vw, 62px) 60px;}
+  .website-heading {display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; padding-bottom:26px;}
+  .website-heading h1 {margin-bottom:12px;}
+  .website-heading p {max-width:45ch; margin:0;}
+  .shortcut-link {font-size:var(--body-size);}
+  .website-topics {border-block:1px solid var(--border); padding-block:18px;}
+  .website-topics h2 {font-family:var(--sans); font-size:var(--body-size); letter-spacing:0; margin-bottom:8px;}
+  .website-topics ul {display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0;}
+  .website-topics a {display:flex; align-items:center; min-height:48px; padding:6px 13px; background:var(--cream); border:1px solid var(--border); border-radius:4px; line-height:1.5;}
+  .website-topics a:hover {background:var(--beige);}
+  .new-tab-note {color:var(--muted); margin:16px 0 30px;}
+  .website-group + .website-group {margin-top:36px;}
+  .website-group h2 {margin-bottom:16px;}
+  .website-grid {display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:start; gap:14px;}
+  .website-card {min-width:0; padding:20px; background:var(--white); border:1px solid var(--border); border-radius:6px;}
+  .website-card h3 {font-size:max(1.3rem, var(--body-size)); overflow-wrap:anywhere;}
+  .website-card p {margin-bottom:16px;}
+  .website-card .button {font-size:var(--body-size); min-height:50px; text-align:center; max-width:100%; padding-inline:15px;}
+  .website-card details {margin-top:16px; border-top:1px solid var(--border);}
+  .website-card summary {min-height:48px; padding-block:10px; color:var(--forest); cursor:pointer; text-decoration:underline;}
+  ol {margin:0; padding-inline-start:1.5em;}
+  li + li {margin-top:8px;}
+  .website-topics li + li {margin-top:0;}
+  .shortcut-guide {background:var(--cream); border:1px solid var(--border); border-radius:6px; margin-top:44px; padding:clamp(18px, 4vw, 36px);}
+  .shortcut-guide > p {max-width:65ch;}
+  .shortcut-devices {display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:24px;}
+  .shortcut-device {border-top:1px solid var(--border); padding-top:16px;}
+  .shortcut-device h3 {font-size:max(1.3rem, var(--body-size));}
+  .shortcut-device .text-link {margin-top:8px; font-size:var(--body-size);}
+  .back-to-topics {margin-top:16px; font-size:var(--body-size);}
+  @media (max-width: 1050px) {
+    .website-grid {grid-template-columns:repeat(2, minmax(0, 1fr));}
+  }
+  @media (max-width: 650px) {
+    .website-grid, .shortcut-devices {grid-template-columns:minmax(0, 1fr);}
+    .website-card .button {width:100%;}
+  }
+</style>
